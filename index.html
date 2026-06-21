@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date Invite</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffe0ec, #fff5f8);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #555;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .buttons,
+    .time-options,
+    .food-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.2s ease;
+    }
+
+    .yes-btn {
+      background: #e91e63;
+      color: white;
+    }
+
+    .no-btn {
+      background: #eee;
+      color: #333;
+    }
+
+    .option-btn {
+      background: #f8bbd0;
+      color: #333;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    input[type="date"] {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 15px;
+    }
+
+    .next-btn {
+      margin-top: 20px;
+      background: #e91e63;
+      color: white;
+    }
+
+    .summary {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .highlight {
+      color: #e91e63;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Step 1 -->
+    <div id="step1">
+      <h1>Hey Suruchi 💖</h1>
+      <h2>Will you go on a date with me?</h2>
+      <div class="buttons">
+        <button class="yes-btn" onclick="showStep('step2')">Yes</button>
+        <button class="no-btn" onclick="handleNo()">No</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" class="hidden">
+      <h2>Pick a date for our date</h2>
+      <input type="date" id="datePicker" />
+      <br />
+      <button class="next-btn" onclick="saveDate()">Next</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step3" class="hidden">
+      <h2>Pick a time</h2>
+      <div class="time-options">
+        <button class="option-btn" onclick="saveTime('6:00 PM Evening')">6:00 PM, Evening</button>
+        <button class="option-btn" onclick="saveTime('8:00 PM Night')">8:00 PM, Night</button>
+        <button class="option-btn" onclick="saveTime('9:00 PM Late Night')">9:00 PM, Late Night</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="step4" class="hidden">
+      <h2>What food would you like?</h2>
+      <div class="food-options">
+        <button class="option-btn" onclick="saveFood('Pizza')">Pizza</button>
+        <button class="option-btn" onclick="saveFood('Sushi')">Sushi</button>
+        <button class="option-btn" onclick="saveFood('Pasta')">Pasta</button>
+        <button class="option-btn" onclick="saveFood('Burgers')">Burgers</button>
+        <button class="option-btn" onclick="saveFood('Biryani')">Biryani</button>
+	<button class="option-btn" onclick="saveFood('Chinese Food')">Chinese Food</button>
+      </div>
+    </div>
+
+    <!-- Final Step -->
+    <div id="step5" class="hidden">
+      <h2>Congratulations! 🎉</h2>
+      <p class="summary" id="finalMessage"></p>
+    </div>
+  </div>
+
+  <script>
+    let selectedDate = "";
+    let selectedTime = "";
+    let selectedFood = "";
+    const yourName = "Shubham";
+
+    function showStep(stepId) {
+      const steps = ["step1", "step2", "step3", "step4", "step5"];
+      steps.forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(stepId).classList.remove("hidden");
+    }
+
+    function handleNo() {
+      alert("Chup chap yes select kro warna tmhari mummy ko shadi ke pehle ki sari stories bata dunga ❤️");
+    }
+
+    function saveDate() {
+      const dateInput = document.getElementById("datePicker").value;
+      if (!dateInput) {
+        alert("Please select a date first.");
+        return;
+      }
+      selectedDate = dateInput;
+      showStep("step3");
+    }
+
+    function saveTime(time) {
+      selectedTime = time;
+      showStep("step4");
+    }
+
+    function saveFood(food) {
+      selectedFood = food;
+      const formattedDate = new Date(selectedDate).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      document.getElementById("finalMessage").innerHTML =
+        `Your <span class="highlight">${selectedFood}</span> date with <span class="highlight">${yourName}</span> is confirmed on <span class="highlight">${formattedDate}</span> at <span class="highlight">${selectedTime}</span>. 💕`;
+
+      showStep("step5");
+    }
+  </script>
+</body>
+</html>
